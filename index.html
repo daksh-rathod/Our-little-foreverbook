@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#17110f" />
+  <title>Our Little Forever ♡</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+    :root {
+      --cream: #fff4e7;
+      --rose: #f4c9b9;
+      --gold: #e7bd83;
+      --ink: #211713;
+      --muted: rgba(255,244,231,.78);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-snap-type: y mandatory; }
+    body {
+      margin: 0; color: var(--cream); background: #17110f;
+      font-family: "DM Sans", sans-serif; overflow-x: hidden;
+    }
+    .chapter {
+      min-height: 100svh; position: relative; isolation: isolate;
+      display: flex; align-items: center; padding: clamp(28px, 7vw, 110px);
+      overflow: hidden; scroll-snap-align: start;
+      background: #241914;
+    }
+    .chapter::before {
+      content: ""; position: absolute; inset: 0; z-index: -2;
+      background-image: var(--photo); background-size: cover; background-position: center;
+      transform: scale(1.035); filter: saturate(.82) contrast(.94);
+      animation: settle 1.5s ease-out both;
+    }
+    .chapter::after {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background:
+        linear-gradient(90deg, rgba(18,12,10,.78) 0%, rgba(18,12,10,.50) 43%, rgba(18,12,10,.10) 100%),
+        linear-gradient(0deg, rgba(18,12,10,.55), transparent 50%, rgba(18,12,10,.16));
+    }
+    .chapter:nth-child(even) { justify-content: flex-end; text-align: right; }
+    .chapter:nth-child(even)::after {
+      background:
+        linear-gradient(270deg, rgba(18,12,10,.78) 0%, rgba(18,12,10,.48) 44%, rgba(18,12,10,.10) 100%),
+        linear-gradient(0deg, rgba(18,12,10,.55), transparent 50%, rgba(18,12,10,.16));
+    }
+    .content { width: min(680px, 100%); position: relative; z-index: 1; }
+    .eyebrow {
+      color: var(--gold); text-transform: uppercase; letter-spacing: .28em;
+      font-size: .72rem; font-weight: 600; margin: 0 0 22px;
+    }
+    h1, h2 {
+      font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500;
+      line-height: .98; letter-spacing: -.035em; margin: 0 0 25px;
+      text-shadow: 0 3px 28px rgba(0,0,0,.2);
+    }
+    h1 { font-size: clamp(4rem, 10vw, 8.7rem); }
+    h2 { font-size: clamp(3.2rem, 7vw, 6.5rem); }
+    .copy {
+      font-size: clamp(1rem, 1.5vw, 1.16rem); line-height: 1.9;
+      color: var(--muted); max-width: 560px; font-weight: 300;
+    }
+    .chapter:nth-child(even) .copy { margin-left: auto; }
+    .date { color: var(--rose); font-family: "Cormorant Garamond", serif; font-size: 1.55rem; margin: 0 0 15px; }
+    .tiny-heart { color: #eaa99d; font-size: 1.25rem; display: inline-block; margin: 0 8px; }
+    .signature {
+      font-family: "Cormorant Garamond", serif; color: var(--rose);
+      font-style: italic; font-size: clamp(1.5rem, 3vw, 2.2rem); margin-top: 28px;
+    }
+    .scroll-note {
+      position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+      z-index: 2; color: rgba(255,244,231,.72); font-size: .68rem;
+      letter-spacing: .2em; text-transform: uppercase; white-space: nowrap;
+    }
+    .scroll-note span { display: inline-block; margin-left: 8px; animation: down 1.5s infinite; }
+    .top-mark {
+      position: fixed; top: 23px; left: 28px; z-index: 10;
+      color: rgba(255,244,231,.85); font-family: "Cormorant Garamond", serif;
+      font-size: 1.15rem; letter-spacing: .08em; text-shadow: 0 2px 12px #000;
+    }
+    .counter {
+      position: fixed; top: 25px; right: 30px; z-index: 10;
+      color: rgba(255,244,231,.82); font-size: .72rem; letter-spacing: .16em;
+      text-shadow: 0 2px 12px #000;
+    }
+    .dots {
+      position: fixed; right: 25px; top: 50%; transform: translateY(-50%);
+      z-index: 10; display: grid; gap: 12px;
+    }
+    .dots button {
+      width: 8px; height: 8px; border-radius: 50%; padding: 0; border: 1px solid #fff1df;
+      background: transparent; cursor: pointer; transition: .25s;
+    }
+    .dots button.active { background: #f4c9b9; transform: scale(1.45); }
+    .nav-bottom {
+      position: fixed; bottom: 22px; right: 26px; z-index: 10; display: flex; gap: 9px;
+    }
+    .nav-bottom button {
+      border: 1px solid rgba(255,244,231,.45); color: var(--cream);
+      background: rgba(24,16,13,.35); backdrop-filter: blur(12px);
+      border-radius: 99px; padding: 10px 16px; font: inherit; font-size: .75rem;
+      cursor: pointer; transition: .2s;
+    }
+    .nav-bottom button:hover { background: rgba(255,244,231,.18); }
+    .final .content { width: min(800px, 100%); }
+    .final::after {
+      background: radial-gradient(ellipse at center, rgba(20,12,10,.42), rgba(15,10,9,.78));
+    }
+    .final-message {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.65rem, 3.6vw, 2.7rem); line-height: 1.35;
+      color: #fff0e4; text-shadow: 0 2px 20px rgba(0,0,0,.35);
+    }
+    .final-message strong { color: #f4c1b6; font-weight: 600; }
+    .endless { font-size: 2.4rem; color: var(--rose); margin-top: 22px; }
+    @keyframes down { 0%,100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+    @keyframes settle { from { transform: scale(1.09); } to { transform: scale(1.035); } }
+    @media (max-width: 650px) {
+      .chapter { padding: 78px 26px 86px; align-items: flex-end; }
+      .chapter::after {
+        background: linear-gradient(0deg, rgba(15,10,9,.88), rgba(15,10,9,.43) 62%, rgba(15,10,9,.12)) !important;
+      }
+      .chapter:nth-child(even) { text-align: left; justify-content: flex-start; }
+      .chapter:nth-child(even) .copy { margin-left: 0; }
+      h1 { font-size: clamp(4.2rem, 19vw, 6rem); }
+      h2 { font-size: clamp(3.5rem, 15vw, 5rem); }
+      .copy { line-height: 1.72; }
+      .dots { right: 14px; gap: 10px; }
+      .top-mark { left: 18px; top: 17px; }
+      .counter { right: 18px; top: 19px; }
+      .nav-bottom { right: 15px; bottom: 13px; }
+      .scroll-note { left: 26px; transform: none; bottom: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-mark">our little forever <span class="tiny-heart">♡</span></div>
+  <div class="counter" id="counter">01 / 05</div>
+  <nav class="dots" aria-label="Story chapters">
+    <button class="active" aria-label="Go to chapter 1" data-go="0"></button>
+    <button aria-label="Go to chapter 2" data-go="1"></button>
+    <button aria-label="Go to chapter 3" data-go="2"></button>
+    <button aria-label="Go to chapter 4" data-go="3"></button>
+    <button aria-label="Go to chapter 5" data-go="4"></button>
+  </nav>
+
+  <main>
+    <section class="chapter" id="chapter-1" style="--photo:url('assets/chapter-01.jpeg')">
+      <div class="content">
+        <p class="eyebrow">A story that found its way</p>
+        <p class="date">Somewhere in 2021</p>
+        <h1>It started<br>with a hello.</h1>
+        <p class="copy">Two different fanpages. Two people who had no idea that one little connection would become such a big part of their lives. We found each other in the middle of the internet, without knowing that we had just found someone who would feel like home.</p>
+        <p class="signature">And then, there was us.</p>
+      </div>
+      <div class="scroll-note">our story begins <span>↓</span></div>
+    </section>
+
+    <section class="chapter" id="chapter-2" style="--photo:url('assets/chapter-02.jpeg')">
+      <div class="content">
+        <p class="eyebrow">From strangers to favourite people</p>
+        <h2>First friends.<br>Then everything.</h2>
+        <p class="copy">Conversations turned into habits. Habits turned into comfort. We became best friends, sharing little things, big dreams, silly moments and pieces of ourselves. Somewhere along the way, friendship became love — the kind that makes an ordinary day feel special just because the other person is there.</p>
+        <p class="signature">My favourite notification became my favourite person.</p>
+      </div>
+      <div class="scroll-note">keep going <span>↓</span></div>
+    </section>
+
+    <section class="chapter" id="chapter-3" style="--photo:url('assets/chapter-03.jpeg')">
+      <div class="content">
+        <p class="eyebrow">Not always easy, always worth it</p>
+        <h2>Again and<br>again, us.</h2>
+        <p class="copy">We have had our ups and downs. There were difficult days, misunderstandings, distance and moments that tested us. But every time, we found our way back to each other. We held on, learned, grew and loved a little deeper. Our story was never about being perfect; it was about choosing each other even when things were not.</p>
+        <p class="signature">Every chapter made our love stronger.</p>
+      </div>
+      <div class="scroll-note">the moment we waited for <span>↓</span></div>
+    </section>
+
+    <section class="chapter" id="chapter-4" style="--photo:url('assets/chapter-04.jpeg')">
+      <div class="content">
+        <p class="eyebrow">The day our worlds became one</p>
+        <p class="date">22 July 2025</p>
+        <h2>Finally,<br>not just a screen.</h2>
+        <p class="copy">After all those years of waiting, we met for the very first time. And suddenly, everything felt like a fantasy world. The person we had missed, imagined and loved from a distance was right there. It was more than a meeting — it was two hearts recognising their home. Soul to soul, skin to skin, every second felt unreal in the most beautiful way.</p>
+        <p class="signature">The wait became a memory. The love became real.</p>
+      </div>
+      <div class="scroll-note">and the journey continues <span>↓</span></div>
+    </section>
+
+    <section class="chapter final" id="chapter-5" style="--photo:url('assets/chapter-05.jpeg')">
+      <div class="content">
+        <p class="eyebrow">A new year. The same two hearts.</p>
+        <p class="date">Stepping into 2027 together</p>
+        <h2>Still you.<br>Still me.<br>Still us.</h2>
+        <p class="copy">From two fanpages in 2021 to standing beside each other today — look how far our little story has come. We have grown through every season, and I cannot wait for all the places, laughs, hugs and memories still waiting for us. Whatever comes next, I want to keep meeting it with you.</p>
+        <p class="final-message"><strong>I lovee you more than anything in my life, my shummuu 💕♾️</strong><br>See youuu soon bachhaaa ❤️<br>My soulmate, my everything.</p>
+        <div class="endless">∞</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="nav-bottom">
+    <button id="prev" type="button">← Back</button>
+    <button id="next" type="button">Next →</button>
+  </div>
+
+  <script>
+    const chapters = [...document.querySelectorAll(".chapter")];
+    const dots = [...document.querySelectorAll(".dots button")];
+    const counter = document.getElementById("counter");
+    let current = 0;
+
+    function goTo(index) {
+      current = Math.max(0, Math.min(chapters.length - 1, index));
+      chapters[current].scrollIntoView({ behavior: "smooth" });
+      updateNav();
+    }
+    function updateNav() {
+      dots.forEach((dot, i) => dot.classList.toggle("active", i === current));
+      counter.textContent = String(current + 1).padStart(2, "0") + " / 05";
+      document.getElementById("prev").style.opacity = current === 0 ? ".35" : "1";
+      document.getElementById("next").textContent = current === 4 ? "Beginning ↺" : "Next →";
+    }
+    dots.forEach(dot => dot.addEventListener("click", () => goTo(Number(dot.dataset.go))));
+    document.getElementById("prev").addEventListener("click", () => goTo(current === 0 ? 0 : current - 1));
+    document.getElementById("next").addEventListener("click", () => goTo(current === 4 ? 0 : current + 1));
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          current = chapters.indexOf(entry.target);
+          updateNav();
+        }
+      });
+    }, { threshold: 0.55 });
+    chapters.forEach(chapter => observer.observe(chapter));
+
+    window.addEventListener("keydown", event => {
+      if (event.key === "ArrowDown" || event.key === "ArrowRight") goTo(current + 1);
+      if (event.key === "ArrowUp" || event.key === "ArrowLeft") goTo(current - 1);
+    });
+    updateNav();
+  </script>
+</body>
+</html>
